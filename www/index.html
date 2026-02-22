@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aplikasi Node Style</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 50px;
+}
+input, button {
+  padding: 10px;
+  margin: 5px;
+}
+.list {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Aplikasi Simpan Nama</h1>
+
+<input type="text" id="nama" placeholder="Masukkan nama">
+<button onclick="simpan()">Simpan</button>
+
+<div class="list">
+  <h3>Data Tersimpan:</h3>
+  <ul id="dataList"></ul>
+</div>
+
+<script>
+function simpan() {
+  let nama = document.getElementById("nama").value;
+  if (nama === "") return;
+
+  let data = JSON.parse(localStorage.getItem("data")) || [];
+  data.push(nama);
+  localStorage.setItem("data", JSON.stringify(data));
+
+  document.getElementById("nama").value = "";
+  tampilkan();
+}
+
+function tampilkan() {
+  let data = JSON.parse(localStorage.getItem("data")) || [];
+  let list = document.getElementById("dataList");
+  list.innerHTML = "";
+
+  data.forEach(function(item) {
+    let li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+
+tampilkan();
+</script>
+
+</body>
+</html>
